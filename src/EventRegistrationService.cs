@@ -6,7 +6,7 @@ public sealed class EventRegistrationService
         DateTimeOffset eventStartsAt,
         DateTimeOffset cancelledAt)
     {
-        var fullRefundDate = eventStartsAt.Date.AddDays(-3);
-        return cancelledAt.Date <= fullRefundDate;
+        var noticePeriod = eventStartsAt - cancelledAt;
+        return noticePeriod >= TimeSpan.FromHours(72);
     }
 }
